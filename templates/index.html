@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Financial Fraud Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Financial Fraud Detection System</h1>
+        <p>Upload transactions to identify potentially fraudulent payments.</p>
+        <span>Credit card transaction screening</span>
+    </header>
+    <main>
+        <section class="transaction-card">
+            <h2>Transaction Analysis</h2>
+            <p class="subtitle">Upload your transaction data to detect potential fraud.</p>
+            <form id="form">
+                <label class="upload" for="file">
+                    <div class="upload-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>Upload Transaction File</h3>
+                    <p>Choose a CSV file from your device</p>
+                    <input type="file" id="file" accept=".csv" required>
+                    <span class="file-info">CSV format | Maximum 20 MB</span>
+                </label>
+                <button type="submit" class="detect-btn">Detect Fraud</button>
+            </form>
+            <div class="sample-container">
+                <span>Don't have a transaction file?</span>
+                <a class="sample" href="/demo">Download Sample CSV</a>
+            </div>
+            <p id="message" role="status"></p>
+            <details>
+                <summary>Supported file format</summary>
+                <p>Time, V1–V28, Amount; Class is optional. Maximum 50,000 rows and 20 MB. Use the Kaggle feature format.</p>
+            </details>
+        </section>
+        <div id="results" hidden>
+            <div class="stats">
+                <section>
+                    Total Transactions
+                    <strong id="total"></strong>
+                </section>
+                <section class="good">
+                    Normal
+                    <strong id="normal"></strong>
+                </section>
+                <section class="bad">
+                    Suspected Fraud
+                    <strong id="fraud"></strong>
+                </section>
+            </div>
+            <section>
+                <h2>Transaction breakdown</h2>
+                <div class="bar">
+                    <div id="flagged"></div>
+                </div>
+                <p id="rate"></p>
+                <p>
+                    <span class="good">● Normal</span>
+                    &nbsp;
+                    <span class="bad">● Suspected fraud</span>
+                </p>
+            </section>
+            <section>
+                <h2>Transaction results</h2>
+                <button id="download">Download Report</button>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Amount</th>
+                                <th>Risk score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <p id="limit"></p>
+            </section>
+        </div>
+        <footer>
+            Academic prototype. A flagged transaction is not proof of fraud.
+            Risk scores are not calibrated probabilities.
+            Do not upload confidential banking data.
+        </footer>
+    </main>
+    <script src="/static/script.js"></script>
+</body>
+</html>
